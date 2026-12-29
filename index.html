@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Super CRM — Prospecção & Vendas</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <!-- Menu Lateral -->
+      <aside class="sidebar">
+        <div class="brand">
+          <span>🚀</span>
+          <h1>Super CRM</h1>
+        </div>
+        <nav class="nav">
+          <button class="nav-btn active" data-view="dashboard">
+            📊 Dashboard
+          </button>
+          <button class="nav-btn" data-view="prospeccao">🎯 Prospecção</button>
+          <button class="nav-btn" data-view="kanban">📋 Funil Kanban</button>
+          <button class="nav-btn" data-view="ia">🤖 Mensagens IA</button>
+          <button class="nav-btn" data-view="config">⚙️ Configurações</button>
+        </nav>
+      </aside>
+
+      <!-- Conteúdo Principal -->
+      <main class="main">
+        <!-- Cabeçalho -->
+        <header class="topbar">
+          <input
+            type="text"
+            id="buscaGlobal"
+            placeholder="🔍 Buscar por nome, empresa, cidade, nicho ou palavra-chave..."
+          />
+          <button class="btn btn-primary" id="btnNovoLead">+ Novo Lead</button>
+        </header>
+
+        <!-- VIEW 1: DASHBOARD -->
+        <section class="view active" id="view-dashboard">
+          <h2>Visão Geral</h2>
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <span>Total de Leads</span><strong id="kpiTotal">0</strong>
+            </div>
+            <div class="kpi-card">
+              <span>Novos</span><strong id="kpiNovo">0</strong>
+            </div>
+            <div class="kpi-card">
+              <span>Em Contato</span><strong id="kpiContato">0</strong>
+            </div>
+            <div class="kpi-card">
+              <span>Propostas</span><strong id="kpiProposta">0</strong>
+            </div>
+            <div class="kpi-card">
+              <span>Fechados</span><strong id="kpiFechado">0</strong>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Resumo por Nicho</h3>
+            <div id="resumoNichos" class="list-simple">
+              Nenhum lead cadastrado ainda.
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: PROSPECÇÃO & FILTROS AVANÇADOS -->
+        <section class="view" id="view-prospeccao">
+          <div class="view-header">
+            <h2>Prospecção & Filtros Avançados</h2>
+            <button class="btn btn-secondary" id="btnExportarCsv">
+              📥 Exportar CSV
+            </button>
+          </div>
+
+          <div class="prospeccao-layout">
+            <!-- Filtros -->
+            <div class="card filters-panel">
+              <h3>Filtros</h3>
+              <label
+                >País <input type="text" id="fPais" placeholder="Ex: Brasil"
+              /></label>
+              <label
+                >Estado <input type="text" id="fEstado" placeholder="Ex: SP"
+              /></label>
+              <label
+                >Cidade
+                <input type="text" id="fCidade" placeholder="Ex: Guarulhos"
+              /></label>
+              <label
+                >Bairro
+                <input type="text" id="fBairro" placeholder="Ex: Centro"
+              /></label>
+              <label
+                >Rua
+                <input type="text" id="fRua" placeholder="Ex: Av. Paulista"
+              /></label>
+              <label
+                >Nicho / Segmento
+                <input
+                  type="text"
+                  id="fNicho"
+                  placeholder="Ex: Clínica, Tecnologia"
+              /></label>
+              <div class="row-2">
+                <label
+                  >Idade mín.
+                  <input type="number" id="fIdadeMin" min="0" placeholder="18"
+                /></label>
+                <label
+                  >Idade máx.
+                  <input type="number" id="fIdadeMax" min="0" placeholder="65"
+                /></label>
+              </div>
+              <label
+                >Gênero
+                <select id="fGenero">
+                  <option value="">Todos</option>
+                  <option value="Feminino">Feminino</option>
+                  <option value="Masculino">Masculino</option>
+                  <option value="Outro">Outro</option>
+                </select>
+              </label>
+              <label
+                >Estado Civil
+                <select id="fEstadoCivil">
+                  <option value="">Todos</option>
+                  <option value="Solteiro(a)">Solteiro(a)</option>
+                  <option value="Casado(a)">Casado(a)</option>
+                  <option value="Divorciado(a)">Divorciado(a)</option>
+                  <option value="Viúvo(a)">Viúvo(a)</option>
+                </select>
+              </label>
+              <label
+                >Etapa do Funil
+                <select id="fEtapa">
+                  <option value="">Todas</option>
+                  <option value="Novo">Novo</option>
+                  <option value="Em contato">Em contato</option>
+                  <option value="Proposta">Proposta</option>
+                  <option value="Fechado">Fechado</option>
+                  <option value="Perdido">Perdido</option>
+                </select>
+              </label>
+              <button class="btn btn-secondary btn-full" id="btnLimparFiltros">
+                Limpar Filtros
+              </button>
+            </div>
+
+            <!-- Tabela -->
+            <div class="card table-wrap">
+              <div class="table-info">
+                <span id="contadorResultados">0 resultados</span>
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Nome / Empresa</th>
+                    <th>Contato</th>
+                    <th>Localização</th>
+                    <th>Nicho</th>
+                    <th>Etapa</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="tabelaLeads"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: KANBAN -->
+        <section class="view" id="view-kanban">
+          <h2>Funil de Vendas (Kanban)</h2>
+          <div class="kanban-board" id="kanbanBoard"></div>
+        </section>
+
+        <!-- VIEW 4: MENSAGENS IA -->
+        <section class="view" id="view-ia">
+          <h2>Gerador de Abordagens (IA / Templates)</h2>
+          <div class="card">
+            <label
+              >Escolha um Lead
+              <select id="iaSelectLead"></select>
+            </label>
+            <label
+              >Canal / Estilo
+              <select id="iaTipoMsg">
+                <option value="whatsapp">WhatsApp — Primeira abordagem</option>
+                <option value="email">E-mail — Proposta comercial</option>
+                <option value="followup">Follow-up — Retorno</option>
+              </select>
+            </label>
+            <button class="btn btn-primary" id="btnGerarMsg">
+              Gerar Mensagem
+            </button>
+            <textarea
+              id="iaResultado"
+              rows="7"
+              placeholder="A mensagem personalizada aparecerá aqui..."
+            ></textarea>
+            <button class="btn btn-secondary" id="btnCopiarMsg">
+              📋 Copiar Mensagem
+            </button>
+          </div>
+        </section>
+
+        <!-- VIEW 5: CONFIGURAÇÕES -->
+        <section class="view" id="view-config">
+          <h2>Configurações & Dados</h2>
+          <div class="card config-actions">
+            <p>
+              Use os dados de demonstração para testar todos os filtros
+              imediatamente ou faça backup dos seus leads.
+            </p>
+            <button class="btn btn-primary" id="btnCarregarDemo">
+              ✨ Carregar Dados de Demonstração
+            </button>
+            <button class="btn btn-secondary" id="btnExportarJson">
+              💾 Baixar Backup (JSON)
+            </button>
+            <button class="btn btn-danger" id="btnLimparTudo">
+              🗑️ Apagar Todos os Leads
+            </button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- MODAL: CADASTRAR / EDITAR LEAD -->
+    <div class="modal-overlay hidden" id="modalLead">
+      <div class="modal">
+        <div class="modal-header">
+          <h3 id="modalTitulo">Novo Lead</h3>
+          <button class="btn-close" id="btnFecharModal">✕</button>
+        </div>
+        <form id="formLead">
+          <input type="hidden" id="leadId" />
+          <div class="form-grid">
+            <label>Nome * <input type="text" id="lNome" required /></label>
+            <label>Empresa <input type="text" id="lEmpresa" /></label>
+            <label
+              >Telefone / WhatsApp
+              <input type="text" id="lTelefone" placeholder="(11) 99999-0000"
+            /></label>
+            <label>E-mail <input type="email" id="lEmail" /></label>
+            <label
+              >Site / Rede Social
+              <input type="text" id="lSite" placeholder="instagram.com/..."
+            /></label>
+            <label>Nicho / Segmento <input type="text" id="lNicho" /></label>
+            <label>País <input type="text" id="lPais" value="Brasil" /></label>
+            <label
+              >Estado <input type="text" id="lEstado" placeholder="SP"
+            /></label>
+            <label>Cidade <input type="text" id="lCidade" /></label>
+            <label>Bairro <input type="text" id="lBairro" /></label>
+            <label>Rua <input type="text" id="lRua" /></label>
+            <label>Idade <input type="number" id="lIdade" min="0" /></label>
+            <label
+              >Gênero
+              <select id="lGenero">
+                <option value="">Não informado</option>
+                <option value="Feminino">Feminino</option>
+                <option value="Masculino">Masculino</option>
+                <option value="Outro">Outro</option>
+              </select>
+            </label>
+            <label
+              >Estado Civil
+              <select id="lEstadoCivil">
+                <option value="">Não informado</option>
+                <option value="Solteiro(a)">Solteiro(a)</option>
+                <option value="Casado(a)">Casado(a)</option>
+                <option value="Divorciado(a)">Divorciado(a)</option>
+                <option value="Viúvo(a)">Viúvo(a)</option>
+              </select>
+            </label>
+            <label
+              >Etapa do Funil
+              <select id="lEtapa">
+                <option value="Novo">Novo</option>
+                <option value="Em contato">Em contato</option>
+                <option value="Proposta">Proposta</option>
+                <option value="Fechado">Fechado</option>
+                <option value="Perdido">Perdido</option>
+              </select>
+            </label>
+            <label
+              >Palavras-chave
+              <input type="text" id="lKeywords" placeholder="b2b, estetica, sp"
+            /></label>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              id="btnCancelarModal"
+            >
+              Cancelar
+            </button>
+            <button type="submit" class="btn btn-primary">Salvar Lead</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
